@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMINIA — Illumine Your Soul | 8チャクラ儀式茶</title>
+<meta name="description" content="飲むのではなく、ひらく。8チャクラに対応する儀式茶BOX。ベルベルの古き知恵と現代の科学が出会う、毎日10分のリトリート。">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:title" content="LUMINIA — Illumine Your Soul">
+<meta property="og:description" content="飲むのではなく、ひらく。8チャクラの儀式茶BOX。">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   LUMINIA — Design Tokens
+   ===================================================== */
+:root {
+  --noir: #0A0A0C;
+  --noir-2: #14141A;
+  --noir-3: #1E1E26;
+  --noir-soft: #0E0E12;
+  --gold: #C9A961;
+  --gold-bright: #E8C886;
+  --gold-deep: #9F8147;
+  --ivory: #F5F0E1;
+  --ivory-soft: #E8E2D0;
+  --mist: #9B998F;
+  --mist-2: #6E6C64;
+  --line: rgba(201, 169, 97, 0.10);
+  --line-mid: rgba(201, 169, 97, 0.22);
+  --line-strong: rgba(201, 169, 97, 0.42);
+
+  /* 8 Chakras (添付画像準拠) */
+  --c-root: #C8364A;
+  --c-sacral: #E07A2B;
+  --c-solar: #D9B833;
+  --c-heart: #4A9E5E;
+  --c-throat: #6FB2CE;
+  --c-third: #3953A0;
+  --c-crown: #7C3FA8;
+  --c-soul: #F5F0E1;
+
+  --font-display: 'Cinzel', 'Shippori Mincho', serif;
+  --font-decorative: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-serif: 'Cormorant Garamond', 'Shippori Mincho', serif;
+  --font-jp: 'Shippori Mincho', 'Noto Serif JP', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+
+  --container: 1280px;
+  --content: 1100px;
+  --narrow: 760px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--noir);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* Ambient atmosphere */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,169,97,0.06), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(201,169,97,0.025), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.012) 1px, transparent 1px);
+  background-size: 3px 3px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* Selection */
+::selection { background: var(--gold); color: var(--noir); }
+
+/* =====================================================
+   Nav
+   ===================================================== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  padding: 28px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all .4s var(--ease-out);
+  background: transparent;
+}
+nav.scrolled {
+  padding: 16px 40px;
+  background: rgba(10,10,12,0.72);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border-bottom: 1px solid var(--line);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  font-weight: 500;
+}
+.nav-brand svg { width: 26px; height: 26px; color: var(--gold); }
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-links a:not(.nav-cta) {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+  font-weight: 500;
+  transition: color .3s;
+  position: relative;
+}
+.nav-links a:not(.nav-cta)::after {
+  content: ''; position: absolute; left: 0; bottom: -6px;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width .4s var(--ease-out);
+}
+.nav-links a:not(.nav-cta):hover { color: var(--gold); }
+.nav-links a:not(.nav-cta):hover::after { width: 100%; }
+.nav-cta {
+  padding: 10px 22px;
+  border: 1px solid var(--gold);
+  color: var(--gold) !important;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  transition: all .4s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--noir) !important; }
+
+.nav-burger { display: none; }
+
+/* =====================================================
+   Hero
+   ===================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 120px 24px 100px;
+  overflow: hidden;
+}
+.mandala-wrap {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(820px, 92vw);
+  height: min(820px, 92vw);
+  opacity: 0.32;
+  pointer-events: none;
+  z-index: 1;
+}
+.mandala-wrap svg { width: 100%; height: 100%; animation: rotate 120s linear infinite; }
+.mandala-wrap.reverse svg { animation: rotate-rev 90s linear infinite; }
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes rotate-rev { to { transform: rotate(-360deg); } }
+
+.hero-inner {
+  position: relative; z-index: 3;
+  text-align: center;
+  max-width: 920px;
+}
+.hero-mark {
+  width: 100px; height: 100px;
+  margin: 0 auto 40px;
+  opacity: 0; transform: scale(.92);
+  animation: heroIn 1.4s 0.1s var(--ease-out) forwards;
+}
+.hero-wordmark {
+  font-family: var(--font-decorative);
+  font-weight: 400;
+  font-size: clamp(56px, 11vw, 144px);
+  letter-spacing: 0.22em;
+  color: var(--gold-bright);
+  line-height: 1;
+  margin-bottom: 24px;
+  text-shadow: 0 0 80px rgba(201,169,97,0.25);
+  opacity: 0; transform: translateY(20px);
+  animation: heroIn 1.4s 0.45s var(--ease-out) forwards;
+}
+.hero-tagline {
+  display: inline-flex; align-items: center; gap: 24px;
+  font-family: var(--font-display);
+  font-size: clamp(10px, 1.2vw, 13px);
+  letter-spacing: 0.7em;
+  color: var(--mist);
+  text-transform: uppercase;
+  margin-bottom: 88px;
+  opacity: 0;
+  animation: heroIn 1.4s 0.85s var(--ease-out) forwards;
+}
+.hero-tagline::before, .hero-tagline::after {
+  content: ''; width: 32px; height: 1px; background: var(--gold);
+}
+.hero-hook {
+  font-family: var(--font-jp);
+  font-weight: 500;
+  font-size: clamp(32px, 5vw, 64px);
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: var(--ivory);
+  margin-bottom: 36px;
+  opacity: 0; transform: translateY(20px);
+  animation: heroIn 1.4s 1.2s var(--ease-out) forwards;
+}
+.hero-hook em {
+  font-style: normal;
+  color: var(--gold-bright);
+}
+.hero-sub {
+  font-family: var(--font-jp);
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 400;
+  line-height: 2.1;
+  color: var(--mist);
+  max-width: 560px;
+  margin: 0 auto 64px;
+  opacity: 0;
+  animation: heroIn 1.4s 1.55s var(--ease-out) forwards;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 16px;
+  padding: 20px 40px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .5s var(--ease-out);
+  opacity: 0;
+  animation: heroIn 1.4s 1.9s var(--ease-out) forwards;
+  position: relative;
+  overflow: hidden;
+}
+.hero-cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--gold);
+  transform: translateY(101%);
+  transition: transform .5s var(--ease-out);
+  z-index: -1;
+}
+.hero-cta:hover { color: var(--noir); border-color: var(--gold-bright); }
+.hero-cta:hover::before { transform: translateY(0); }
+.hero-cta-arrow { transition: transform .4s; }
+.hero-cta:hover .hero-cta-arrow { transform: translateX(6px); }
+
+.scroll-cue {
+  position: absolute;
+  bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  color: var(--mist);
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: heroIn 1s 2.4s var(--ease-out) forwards;
+  z-index: 3;
+}
+.scroll-cue-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: cueLine 2.5s ease-in-out infinite;
+}
+@keyframes heroIn {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cueLine {
+  0%, 100% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  50% { transform: scaleY(0.3); opacity: 0.3; }
+}
+
+/* =====================================================
+   Sections (general)
+   ===================================================== */
+section { padding: 160px 24px; position: relative; z-index: 2; }
+.container { max-width: var(--container); margin: 0 auto; position: relative; }
+.narrow { max-width: var(--narrow); margin: 0 auto; }
+.content { max-width: var(--content); margin: 0 auto; }
+
+.section-label {
+  display: inline-flex; align-items: center; gap: 16px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.55em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.section-label::before { content: ''; width: 36px; height: 1px; background: var(--gold); }
+.section-label.center { display: flex; justify-content: center; }
+.section-label.center::after { content: ''; width: 36px; height: 1px; background: var(--gold); }
+
+.section-title {
+  font-family: var(--font-jp);
+  font-weight: 500;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: var(--ivory);
+  margin-bottom: 36px;
+}
+.section-title.center { text-align: center; }
+.section-title em {
+  font-style: normal;
+  color: var(--gold-bright);
+  font-family: var(--font-decorative);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.section-lead {
+  font-family: var(--font-jp);
+  font-size: 16px;
+  line-height: 2.2;
+  color: var(--mist);
+  max-width: var(--narrow);
+}
+.section-lead.center { margin: 0 auto; text-align: center; }
+
+/* =====================================================
+   Manifesto
+   ===================================================== */
+.manifesto {
+  text-align: center;
+  padding: 200px 24px;
+  position: relative;
+}
+.manifesto-bg {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(640px, 80vw); height: min(640px, 80vw);
+  opacity: 0.06;
+  pointer-events: none;
+}
+.manifesto-bg svg { width: 100%; height: 100%; }
+.manifesto-quote {
+  font-family: var(--font-jp);
+  font-weight: 500;
+  font-size: clamp(28px, 3.6vw, 46px);
+  line-height: 1.9;
+  letter-spacing: 0.1em;
+  color: var(--ivory);
+  max-width: 920px;
+  margin: 0 auto 56px;
+  position: relative;
+}
+.manifesto-quote em {
+  font-style: normal;
+  color: var(--gold-bright);
+  font-family: var(--font-decorative);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+.manifesto-line {
+  width: 1px; height: 96px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  margin: 56px auto;
+}
+.manifesto-sub {
+  font-family: var(--font-jp);
+  font-size: 16px;
+  line-height: 2.2;
+  color: var(--mist);
+  max-width: 640px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* =====================================================
+   Brand Pillars
+   ===================================================== */
+.pillars-section { padding-top: 80px; }
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-top: 72px;
+}
+.pillar {
+  padding: 64px 36px;
+  border-right: 1px solid var(--line);
+  transition: background .6s var(--ease-out);
+  position: relative;
+}
+.pillar:last-child { border-right: none; }
+.pillar:hover { background: rgba(201,169,97,0.025); }
+.pillar-icon {
+  width: 52px; height: 52px;
+  margin-bottom: 36px;
+  color: var(--gold);
+  transition: transform .6s var(--ease-out);
+}
+.pillar:hover .pillar-icon { transform: rotate(45deg); }
+.pillar-name {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.pillar-title {
+  font-family: var(--font-jp);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  margin-bottom: 22px;
+  color: var(--ivory);
+  line-height: 1.5;
+}
+.pillar-text {
+  font-family: var(--font-jp);
+  font-size: 14px;
+  line-height: 2;
+  color: var(--mist);
+}
+
+/* =====================================================
+   Chakras
+   ===================================================== */
+.chakras-section {
+  padding: 160px 24px 180px;
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 50%, rgba(201,169,97,0.03), transparent 70%);
+}
+.chakras-intro { text-align: center; max-width: 720px; margin: 0 auto; }
+.chakras-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 96px;
+  border: 1px solid var(--line);
+  background: var(--noir-soft);
+}
+.chakra {
+  position: relative;
+  padding: 56px 32px 48px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: all .7s var(--ease-out);
+  overflow: hidden;
+  text-align: left;
+}
+.chakra:nth-child(4n) { border-right: none; }
+.chakra:nth-last-child(-n+4) { border-bottom: none; }
+.chakra::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 30%, var(--chakra-color, var(--gold)), transparent 65%);
+  opacity: 0;
+  transition: opacity .8s var(--ease-out);
+  pointer-events: none;
+}
+.chakra:hover::before { opacity: 0.16; }
+.chakra::after {
+  content: '';
+  position: absolute; left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 0; height: 1px;
+  background: var(--chakra-color);
+  transition: width .6s var(--ease-out);
+}
+.chakra:hover::after { width: 60%; }
+.chakra-num {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  color: var(--mist-2);
+  margin-bottom: 28px;
+}
+.chakra-symbol {
+  width: 56px; height: 56px;
+  margin-bottom: 32px;
+  color: var(--chakra-color, var(--gold));
+  transition: transform .7s var(--ease-out);
+  position: relative;
+  z-index: 2;
+}
+.chakra:hover .chakra-symbol { transform: scale(1.12) rotate(8deg); }
+.chakra-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.32em;
+  color: var(--chakra-color, var(--ivory));
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  position: relative; z-index: 2;
+}
+.chakra-en {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.45em;
+  color: var(--mist-2);
+  text-transform: uppercase;
+  margin-bottom: 26px;
+  position: relative; z-index: 2;
+}
+.chakra-jp {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  line-height: 2;
+  color: var(--mist);
+  position: relative; z-index: 2;
+}
+
+/* =====================================================
+   Story (Berber)
+   ===================================================== */
+.story {
+  padding: 180px 24px;
+  position: relative;
+}
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 120px;
+  align-items: center;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+.story-visual {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: linear-gradient(135deg, var(--noir-2), var(--noir));
+  border: 1px solid var(--line-mid);
+  overflow: hidden;
+}
+.story-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(60deg, transparent, transparent 14px, rgba(201,169,97,0.06) 14px, rgba(201,169,97,0.06) 15px),
+    repeating-linear-gradient(-60deg, transparent, transparent 14px, rgba(201,169,97,0.06) 14px, rgba(201,169,97,0.06) 15px),
+    repeating-linear-gradient(0deg, transparent, transparent 14px, rgba(201,169,97,0.04) 14px, rgba(201,169,97,0.04) 15px);
+}
+.story-visual::after {
+  content: '';
+  position: absolute; inset: 28px;
+  border: 1px solid var(--line-strong);
+  pointer-events: none;
+}
+.story-mandala {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  opacity: 0.85;
+}
+.story-mandala svg { width: 65%; height: auto; animation: rotate 180s linear infinite; }
+.story-stamp {
+  position: absolute; bottom: 36px; left: 36px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  text-transform: uppercase;
+  z-index: 2;
+}
+.story-stamp-top {
+  position: absolute; top: 36px; right: 36px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.story-content { padding: 24px 0; }
+.story-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.8;
+  color: var(--ivory-soft);
+  border-left: 1px solid var(--gold);
+  padding-left: 28px;
+  margin-top: 48px;
+}
+.story-quote-cite {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* =====================================================
+   The Ritual
+   ===================================================== */
+.ritual {
+  padding: 180px 24px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,169,97,0.04), transparent 70%);
+}
+.ritual-intro { text-align: center; max-width: 720px; margin: 0 auto 96px; }
+
+.ritual-flow {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 12px;
+  max-width: var(--container);
+  margin: 0 auto;
+  position: relative;
+}
+.ritual-flow::before {
+  content: '';
+  position: absolute; top: 60px; left: 6%; right: 6%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  z-index: 0;
+}
+.ritual-step {
+  text-align: center;
+  padding: 24px 8px;
+  position: relative;
+  z-index: 1;
+}
+.ritual-day {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.45em;
+  color: var(--mist-2);
+  margin-bottom: 16px;
+}
+.ritual-dot {
+  width: 16px; height: 16px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--step-color, var(--gold));
+  box-shadow:
+    0 0 0 4px var(--noir),
+    0 0 0 5px var(--step-color);
+  position: relative;
+  z-index: 2;
+}
+.ritual-name {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--ivory-soft);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.ritual-jp {
+  font-family: var(--font-jp);
+  font-size: 11px;
+  color: var(--mist);
+  letter-spacing: 0.08em;
+}
+
+.ritual-detail {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 80px;
+  margin-top: 120px;
+  max-width: var(--container);
+  margin-left: auto; margin-right: auto;
+  text-align: center;
+}
+.ritual-stat-num {
+  font-family: var(--font-decorative);
+  font-weight: 400;
+  font-size: 56px;
+  color: var(--gold-bright);
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: 0.04em;
+}
+.ritual-stat-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.ritual-stat-text {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  line-height: 2;
+  color: var(--mist);
+}
+
+/* =====================================================
+   Founders Edition
+   ===================================================== */
+.founders { padding: 200px 24px; position: relative; }
+.founders-intro { text-align: center; }
+.founders-card {
+  max-width: 1100px;
+  margin: 96px auto 0;
+  border: 1px solid var(--line-strong);
+  padding: 96px 80px;
+  position: relative;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(201,169,97,0.04), transparent 50%),
+    linear-gradient(135deg, rgba(20,20,26,0.6), rgba(10,10,12,0.6));
+  backdrop-filter: blur(20px);
+}
+.founders-card::before, .founders-card::after,
+.founders-card .corner-bl, .founders-card .corner-tr {
+  content: '';
+  position: absolute;
+  width: 28px; height: 28px;
+  border-color: var(--gold);
+  border-style: solid;
+}
+.founders-card::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+.founders-card::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+.founders-card .corner-tr { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
+.founders-card .corner-bl { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
+
+.founders-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 96px;
+  align-items: center;
+}
+.founders-price-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.founders-price {
+  font-family: var(--font-decorative);
+  font-weight: 400;
+  font-size: 72px;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.founders-price .yen {
+  font-size: 0.55em;
+  vertical-align: top;
+  margin-right: 4px;
+  letter-spacing: 0.1em;
+}
+.founders-price-sub {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  color: var(--mist);
+  margin-bottom: 28px;
+  letter-spacing: 0.1em;
+}
+.founders-name {
+  font-family: var(--font-decorative);
+  font-weight: 500;
+  font-size: clamp(26px, 2.4vw, 34px);
+  letter-spacing: 0.22em;
+  color: var(--ivory);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+.founders-name-jp {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--mist);
+  margin-bottom: 32px;
+}
+.founders-list { list-style: none; }
+.founders-list li {
+  font-family: var(--font-jp);
+  font-size: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ivory-soft);
+  position: relative;
+  padding-left: 28px;
+  letter-spacing: 0.06em;
+}
+.founders-list li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.founders-meta {
+  display: flex; gap: 28px; flex-wrap: wrap;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.founders-meta-item {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+.founders-meta-item strong {
+  display: block;
+  font-family: var(--font-jp);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+  margin-top: 6px;
+  text-transform: none;
+}
+
+/* =====================================================
+   Waitlist
+   ===================================================== */
+.waitlist {
+  padding: 200px 24px;
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(201,169,97,0.05), transparent 70%);
+}
+.waitlist-mark { width: 60px; height: 60px; margin: 0 auto 36px; color: var(--gold); }
+.waitlist-mark svg { animation: rotate 60s linear infinite; }
+
+.waitlist-form {
+  max-width: 580px;
+  margin: 64px auto 0;
+}
+.waitlist-field {
+  display: flex; gap: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--noir-2);
+  transition: border-color .4s, box-shadow .4s;
+}
+.waitlist-field:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 40px rgba(201,169,97,0.15);
+}
+.waitlist-input {
+  flex: 1;
+  padding: 24px 28px;
+  background: transparent;
+  border: none;
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  outline: none;
+}
+.waitlist-input::placeholder { color: var(--mist-2); }
+.waitlist-submit {
+  padding: 0 36px;
+  background: var(--gold);
+  color: var(--noir);
+  border: none;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .4s;
+  white-space: nowrap;
+}
+.waitlist-submit:hover { background: var(--gold-bright); letter-spacing: 0.45em; }
+
+.waitlist-note {
+  font-family: var(--font-jp);
+  font-size: 12px;
+  color: var(--mist);
+  margin-top: 28px;
+  letter-spacing: 0.06em;
+  line-height: 1.9;
+}
+.waitlist-success {
+  display: none;
+  max-width: 580px;
+  margin: 64px auto 0;
+  padding: 56px 40px;
+  border: 1px solid var(--gold);
+  background: rgba(201,169,97,0.04);
+}
+.waitlist-success.show { display: block; animation: heroIn .8s var(--ease-out) forwards; }
+.waitlist-success-symbol {
+  width: 40px; height: 40px;
+  margin: 0 auto 24px;
+  color: var(--gold);
+}
+.waitlist-success-title {
+  font-family: var(--font-decorative);
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: 0.2em;
+  color: var(--gold-bright);
+  margin-bottom: 16px;
+}
+.waitlist-success-text {
+  font-family: var(--font-jp);
+  font-size: 14px;
+  line-height: 2;
+  color: var(--ivory-soft);
+}
+
+.waitlist-stats {
+  display: flex; justify-content: center; gap: 64px;
+  margin-top: 96px;
+  padding-top: 64px;
+  border-top: 1px solid var(--line);
+}
+.waitlist-stat-num {
+  font-family: var(--font-decorative);
+  font-weight: 400;
+  font-size: 40px;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.waitlist-stat-label {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  color: var(--mist);
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+/* =====================================================
+   FAQ
+   ===================================================== */
+.faq { padding: 160px 24px 220px; }
+.faq-intro { text-align: center; }
+.faq-list {
+  max-width: var(--narrow);
+  margin: 80px auto 0;
+}
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  transition: border-color .4s;
+}
+.faq-item:first-child { border-top: 1px solid var(--line); }
+.faq-item.open { border-color: var(--line-strong); }
+.faq-q {
+  padding: 32px 0;
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 32px;
+  font-family: var(--font-jp);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--ivory);
+  transition: color .3s;
+}
+.faq-q:hover { color: var(--gold-bright); }
+.faq-q-num {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  margin-right: 24px;
+}
+.faq-toggle {
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  position: relative;
+  transition: transform .4s var(--ease-out);
+}
+.faq-toggle::before, .faq-toggle::after {
+  content: '';
+  position: absolute;
+  background: var(--gold);
+  transition: transform .4s var(--ease-out);
+}
+.faq-toggle::before {
+  top: 50%; left: 0;
+  width: 100%; height: 1px;
+  transform: translateY(-50%);
+}
+.faq-toggle::after {
+  left: 50%; top: 0;
+  width: 1px; height: 100%;
+  transform: translateX(-50%);
+}
+.faq-item.open .faq-toggle { transform: rotate(180deg); }
+.faq-item.open .faq-toggle::after { transform: translateX(-50%) scaleY(0); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .6s var(--ease-out);
+}
+.faq-item.open .faq-a { max-height: 600px; }
+.faq-a-inner {
+  padding: 4px 0 36px;
+  font-family: var(--font-jp);
+  font-size: 15px;
+  line-height: 2.1;
+  color: var(--mist);
+  max-width: 92%;
+}
+
+/* =====================================================
+   Footer
+   ===================================================== */
+footer {
+  padding: 96px 40px 40px;
+  border-top: 1px solid var(--line);
+  background: var(--noir-soft);
+  position: relative;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  gap: 56px;
+  max-width: var(--container);
+  margin: 0 auto 64px;
+}
+.footer-brand-block { max-width: 360px; }
+.footer-mark { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.footer-mark svg { width: 32px; height: 32px; color: var(--gold); }
+.footer-brand {
+  font-family: var(--font-decorative);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+}
+.footer-tagline {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  color: var(--mist);
+  line-height: 2;
+  margin-bottom: 24px;
+}
+.footer-h {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.footer-list { list-style: none; }
+.footer-list li {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  color: var(--mist);
+  padding: 6px 0;
+  letter-spacing: 0.06em;
+}
+.footer-list a { color: inherit; transition: color .3s; }
+.footer-list a:hover { color: var(--gold-bright); }
+
+.footer-bottom {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  color: var(--mist-2);
+  text-transform: uppercase;
+}
+
+/* =====================================================
+   Reveal (intersection observer)
+   ===================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 1.3s var(--ease-out), transform 1.3s var(--ease-out);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal.delay-1 { transition-delay: .12s; }
+.reveal.delay-2 { transition-delay: .24s; }
+.reveal.delay-3 { transition-delay: .36s; }
+
+/* =====================================================
+   Mobile
+   ===================================================== */
+@media (max-width: 960px) {
+  nav { padding: 18px 20px; }
+  nav.scrolled { padding: 14px 20px; }
+  .nav-brand { font-size: 11px; letter-spacing: 0.4em; }
+  .nav-links { gap: 12px; }
+  .nav-links a:not(.nav-cta) { display: none; }
+
+  .hero-tagline { letter-spacing: 0.45em; }
+  .hero-tagline::before, .hero-tagline::after { width: 18px; }
+
+  .pillars-grid { grid-template-columns: 1fr 1fr; }
+  .pillar { border-bottom: 1px solid var(--line); padding: 48px 28px; }
+  .pillar:nth-child(2n) { border-right: none; }
+  .pillar:nth-last-child(-n+2) { border-bottom: none; }
+
+  .chakras-grid { grid-template-columns: 1fr 1fr; }
+  .chakra:nth-child(4n) { border-right: 1px solid var(--line); }
+  .chakra:nth-child(2n) { border-right: none; }
+  .chakra:nth-last-child(-n+4) { border-bottom: 1px solid var(--line); }
+  .chakra:nth-last-child(-n+2) { border-bottom: none; }
+
+  .story-grid { grid-template-columns: 1fr; gap: 64px; }
+  .story-visual { max-width: 480px; margin: 0 auto; }
+
+  .founders-grid { grid-template-columns: 1fr; gap: 56px; }
+  .founders-card { padding: 64px 32px; }
+  .founders-price { font-size: 56px; }
+
+  .ritual-flow { grid-template-columns: repeat(4, 1fr); gap: 16px 8px; }
+  .ritual-flow::before { display: none; }
+  .ritual-detail { grid-template-columns: 1fr; gap: 56px; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .footer-brand-block { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+
+  section { padding: 100px 20px; }
+  .manifesto { padding: 140px 20px; }
+  .founders { padding: 120px 20px; }
+  .waitlist { padding: 140px 20px; }
+  .faq { padding: 100px 20px 140px; }
+
+  .waitlist-field { flex-direction: column; }
+  .waitlist-submit { padding: 20px; }
+  .waitlist-stats { gap: 32px; flex-wrap: wrap; }
+}
+
+@media (max-width: 560px) {
+  .nav-cta { padding: 8px 14px; font-size: 9px; letter-spacing: 0.25em; }
+  .chakras-grid { grid-template-columns: 1fr; }
+  .chakra { border-right: none !important; border-bottom: 1px solid var(--line) !important; }
+  .chakra:last-child { border-bottom: none !important; }
+  .ritual-flow { grid-template-columns: repeat(2, 1fr); }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .pillar { border-right: none !important; border-bottom: 1px solid var(--line); padding: 40px 24px; }
+  .pillar:last-child { border-bottom: none; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+  .mandala-wrap svg, .story-mandala svg, .waitlist-mark svg { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+     NAVIGATION
+     ===================================================== -->
+<nav id="nav">
+  <a href="#top" class="nav-brand">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="0.8"/>
+      <circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="0.8"/>
+      <polygon points="16,5 26,11 26,21 16,27 6,21 6,11" stroke="currentColor" stroke-width="0.8" fill="none"/>
+      <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+    </svg>
+    LUMINIA
+  </a>
+  <div class="nav-links">
+    <a href="#manifesto">Manifesto</a>
+    <a href="#chakras">Chakras</a>
+    <a href="#story">Heritage</a>
+    <a href="#ritual">Ritual</a>
+    <a href="#founders">Edition</a>
+    <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+  </div>
+</nav>
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+<section class="hero" id="top">
+  <div class="mandala-wrap">
+    <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E8C886"/>
+          <stop offset="50%" stop-color="#C9A961"/>
+          <stop offset="100%" stop-color="#9F8147"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#goldGrad)" stroke-width="0.7">
+        <!-- Outer rings -->
+        <circle cx="300" cy="300" r="296"/>
+        <circle cx="300" cy="300" r="270"/>
+        <circle cx="300" cy="300" r="230"/>
+        <circle cx="300" cy="300" r="180"/>
+        <circle cx="300" cy="300" r="130"/>
+        <circle cx="300" cy="300" r="80"/>
+        <circle cx="300" cy="300" r="42"/>
+
+        <!-- 8-point star (two overlapping squares) -->
+        <rect x="125" y="125" width="350" height="350"/>
+        <g transform="rotate(45 300 300)">
+          <rect x="125" y="125" width="350" height="350"/>
+        </g>
+
+        <!-- Flower of life (overlapping circles around center) -->
+        <g>
+          <circle cx="300" cy="220" r="60"/>
+          <circle cx="300" cy="380" r="60"/>
+          <circle cx="220" cy="260" r="60"/>
+          <circle cx="380" cy="260" r="60"/>
+          <circle cx="220" cy="340" r="60"/>
+          <circle cx="380" cy="340" r="60"/>
+        </g>
+
+        <!-- Spokes -->
+        <g>
+          <line x1="300" y1="4" x2="300" y2="596"/>
+          <line x1="4" y1="300" x2="596" y2="300"/>
+          <line x1="93" y1="93" x2="507" y2="507"/>
+          <line x1="507" y1="93" x2="93" y2="507"/>
+        </g>
+
+        <!-- 8 chakra dots on outer ring -->
+        <g fill="url(#goldGrad)" stroke="none">
+          <circle cx="300" cy="4" r="5"/>
+          <circle cx="509" cy="91" r="5"/>
+          <circle cx="596" cy="300" r="5"/>
+          <circle cx="509" cy="509" r="5"/>
+          <circle cx="300" cy="596" r="5"/>
+          <circle cx="91" cy="509" r="5"/>
+          <circle cx="4" cy="300" r="5"/>
+          <circle cx="91" cy="91" r="5"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-mark">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="46" stroke="#C9A961" stroke-width="0.6"/>
+        <circle cx="50" cy="50" r="34" stroke="#C9A961" stroke-width="0.6"/>
+        <polygon points="50,12 82,32 82,68 50,88 18,68 18,32" stroke="#C9A961" stroke-width="0.6" fill="none"/>
+        <circle cx="50" cy="50" r="6" fill="#C9A961"/>
+      </svg>
+    </div>
+
+    <h1 class="hero-wordmark">LUMINIA</h1>
+    <p class="hero-tagline">Premium Ritual Tea</p>
+    <h2 class="hero-hook">飲むのではなく、<br><em>ひらく。</em></h2>
+    <p class="hero-sub">ベルベルの古き知恵と、現代の科学が出会う場所。<br>
+    8つのチャクラに対応する儀式茶BOXで、<br>毎日 10 分のリトリートを。</p>
+    <a href="#waitlist" class="hero-cta">
+      Join the Waitlist
+      <span class="hero-cta-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-cue-line"></div>
+  </div>
+</section>
+
+<!-- =====================================================
+     MANIFESTO
+     ===================================================== -->
+<section class="manifesto" id="manifesto">
+  <div class="manifesto-bg">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#C9A961" stroke-width="0.5">
+        <circle cx="200" cy="200" r="180"/>
+        <circle cx="200" cy="200" r="140"/>
+        <circle cx="200" cy="200" r="100"/>
+        <circle cx="200" cy="200" r="60"/>
+        <polygon points="200,30 340,120 340,280 200,370 60,280 60,120"/>
+        <polygon points="200,30 340,120 340,280 200,370 60,280 60,120" transform="rotate(30 200 200)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="narrow">
+    <p class="section-label center">Manifesto</p>
+    <p class="manifesto-quote">
+      すべてを手に入れた、<br>その先で空虚を感じる人へ。<br><br>
+      私たちは、茶ではなく<br><em>Rituals</em> を売る。
+    </p>
+    <div class="manifesto-line"></div>
+    <p class="manifesto-sub">
+      LUMINIA は、毎日 10 分の儀式で<br>
+      内側から整える 8 チャクラの茶です。<br><br>
+      カフェイン・カロリー・効能で語る既存の茶と違って、<br>
+      私たちは "儀式" という日々の扉を、設計しています。
+    </p>
+  </div>
+</section>
+
+<!-- =====================================================
+     BRAND PILLARS
+     ===================================================== -->
+<section class="pillars-section container">
+  <div class="reveal" style="text-align:center;">
+    <p class="section-label center">Brand Pillars</p>
+    <h2 class="section-title center">4つの柱で、<br><em>世界観</em> を支える。</h2>
+    <p class="section-lead center">儀式の贅沢、神聖幾何学、ベルベルの記憶、自然の錬金術。<br>4つの柱がひとつに重なる場所に、LUMINIA は立っている。</p>
+  </div>
+  <div class="pillars-grid reveal">
+    <div class="pillar">
+      <svg class="pillar-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="0.8">
+        <circle cx="24" cy="24" r="20"/>
+        <circle cx="24" cy="24" r="12"/>
+        <circle cx="24" cy="24" r="4" fill="currentColor"/>
+      </svg>
+      <p class="pillar-name">Ritual Luxury</p>
+      <h3 class="pillar-title">儀式という贅沢</h3>
+      <p class="pillar-text">何気ない毎日の所作を、儀式へと昇華する。香り、光、所作の三位一体が、10分の聖域をつくる。</p>
+    </div>
+    <div class="pillar">
+      <svg class="pillar-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="0.8">
+        <polygon points="24,4 42,15 42,33 24,44 6,33 6,15"/>
+        <polygon points="24,12 35,18 35,30 24,36 13,30 13,18"/>
+        <circle cx="24" cy="24" r="3" fill="currentColor"/>
+      </svg>
+      <p class="pillar-name">Sacred Geometry</p>
+      <h3 class="pillar-title">神聖幾何学</h3>
+      <p class="pillar-text">古代から伝わる形のリズムが、視覚と精神に宇宙の秩序を与える。8チャクラは8つの幾何学に対応。</p>
+    </div>
+    <div class="pillar">
+      <svg class="pillar-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="0.8">
+        <path d="M8 40 L24 6 L40 40 Z"/>
+        <path d="M14 32 L34 32"/>
+        <path d="M20 22 L28 22"/>
+      </svg>
+      <p class="pillar-name">Berber Heritage</p>
+      <h3 class="pillar-title">ベルベルの古き知恵</h3>
+      <p class="pillar-text">アトラス山脈から受け継ぐ、植物と祈りの記憶。千年の手仕事が、現代の処方として蘇る。</p>
+    </div>
+    <div class="pillar">
+      <svg class="pillar-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="0.8">
+        <circle cx="24" cy="24" r="8"/>
+        <path d="M24 4 L24 16 M24 32 L24 44 M4 24 L16 24 M32 24 L44 24"/>
+        <path d="M10 10 L18 18 M30 30 L38 38 M38 10 L30 18 M18 30 L10 38"/>
+      </svg>
+      <p class="pillar-name">Natural Alchemy</p>
+      <h3 class="pillar-title">自然の錬金術</h3>
+      <p class="pillar-text">純粋なオーガニックハーブ、対称的な調合、そして本物の物語。素材と意味が反応する錬金術。</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     8 CHAKRAS
+     ===================================================== -->
+<section class="chakras-section" id="chakras">
+  <div class="container">
+    <div class="chakras-intro reveal">
+      <p class="section-label center">8 Chakras · 8 Rituals · 8 Stories</p>
+      <h2 class="section-title center">8 つの自分を、<br><em>ひとつずつ、ひらく。</em></h2>
+      <p class="section-lead center">毎日違うチャクラに触れる、8日間の小さな旅。<br>1日1チャクラ。8日完走後、もう一度、最初へ。</p>
+    </div>
+
+    <div class="chakras-grid reveal">
+      <!-- 1. ROOT -->
+      <div class="chakra" style="--chakra-color: #C8364A;">
+        <p class="chakra-num">01 · Day 1</p>
+        <svg class="chakra-symbol" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="14" y="14" width="28" height="28"/>
+          <circle cx="28" cy="28" r="6"/>
+          <path d="M28 4 L28 14 M28 42 L28 52 M4 28 L14 28 M42 28 L52 28"/>
+        </svg>
+        <p class="chakra-name">Root</p>
+        <p class="chakra-en">Grounding</p>
+        <p class="chakra-jp">大地に根ざす朝の儀式。<br>不安を地中へ、足元に確かさを。</p>
+      </div>
+      <!-- 2. SACRAL -->
+      <div class="chakra" style="--chakra-color: #E07A2B;">
+        <p class="chakra-num">02 · Day 2</p>
+        <svg class="chakra-symbol" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="28" cy="28" r="20"/>
+          <path d="M16 28 Q28 16 40 28 M16 28 Q28 40 40 28"/>
+          <circle cx="28" cy="28" r="3" fill="currentColor"/>
+        </svg>
+        <p class="chakra-name">Sacral</p>
+        <p class="chakra-en">Creativity</p>
+        <p class="chakra-jp">創造の泉をひらく時間。<br>感じる心、流れる感性へ。</p>
+      </div>
+      <!-- 3. SOLAR PLEXUS -->
+      <div class="chakra" style="--chakra-color: #D9B833;">
+        <p class="chakra-num">03 · Day 3</p>
+        <svg class="chakra-symbol" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+          <polygon points="28,8 46,40 10,40"/>
+          <polygon points="28,18 38,36 18,36"/>
+          <circle cx="28" cy="30" r="2.5" fill="currentColor"/>
+        </svg>
+        <p class="chakra-name">Solar Plexus</p>
+        <p class="chakra-en">Power</p>
+        <p class="chakra-jp">自分の意志を取り戻す。<br>太陽のように、芯から照らす。</p>
+      </div>
+      <!-- 4. HEART -->
+      <div class="chakra" style="--chakra-color: #4A9E5E;">
+        <p class="chakra-num">04 · Day 4</p>
+        <svg class="chakra-symbol" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+          <polygon points="28,6 50,18 50,38 28,50 6,38 6,18"/>
+          <polygon points="28,14 42,22 42,34 28,42 14,34 14,22" transform="rotate(180 28 28)"/>
+          <circle cx="28" cy="28" r="3" fill="currentColor"/>
+        </svg>
+        <p class="chakra-name">Heart</p>
+        <p class="chakra-en">Compassion</p>
+        <p class="chakra-jp">愛と慈しみが循環する。<br>自分にも、他者にも、優しく。</p>
+      </div>
+      <!-- 5. THROAT -->
+      <div class="chakra" style="--chakra-color: #6FB2CE;">
+        <p class="chakra-num">05 · Day 5</p>
+        <svg class="chakra-symbol" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="28" cy="28" r="20"/>
+          <circle cx="28" cy="28" r="12"/>
+          <circle cx="28" cy="28" r="4" fill="currentColor"/>
+        </svg>
+        <p class="chakra-name">Throat</p>
+        <p class="chakra-en">Communication</p>
+        <p class="chakra-jp">伝えられなかった声を、ひらく。<br>言葉に、自分の温度を。</p>
+      </div>
+      <!-- 6. THIRD EYE -->
+      <div class="chakra" style="--chakra-color: #3953A0;">
+        <p class="chakra-num">06 · Day 6</p>
+        <svg class="chakra-symbol" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+          <ellipse cx="28" cy="28" rx="22" ry="12"/>
+          <circle cx="28" cy="28" r="6"/>
+          <circle cx="28" cy="28" r="2" fill="currentColor"/>
+        </svg>
+        <p class="chakra-name">Third Eye</p>
+        <p class="chakra-en">Intuition</p>
+        <p class="chakra-jp">直感を信じる夜。<br>理屈の手前にある"知っている"へ。</p>
+      </div>
+      <!-- 7. CROWN -->
+      <div class="chakra" style="--chakra-color: #7C3FA8;">
+        <p class="chakra-num">07 · Day 7</p>
+        <svg class="chakra-symbol" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M28 6 L28 50 M6 28 L50 28 M12 12 L44 44 M44 12 L12 44"/>
+          <circle cx="28" cy="28" r="14"/>
+          <circle cx="28" cy="28" r="4" fill="currentColor"/>
+        </svg>
+        <p class="chakra-name">Crown</p>
+        <p class="chakra-en">Spirituality</p>
+        <p class="chakra-jp">頭頂から、宇宙とつながる。<br>大きな流れに、身を任せる。</p>
+      </div>
+      <!-- 8. SOUL STAR -->
+      <div class="chakra" style="--chakra-color: #F5F0E1;">
+        <p class="chakra-num">08 · Day 8</p>
+        <svg class="chakra-symbol" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+          <polygon points="28,4 33,22 52,22 37,33 42,52 28,40 14,52 19,33 4,22 23,22"/>
+          <circle cx="28" cy="28" r="3" fill="currentColor"/>
+        </svg>
+        <p class="chakra-name">Soul Star</p>
+        <p class="chakra-en">Enlightenment</p>
+        <p class="chakra-jp">8日目、目覚めた自分と出会う。<br>そしてまた、最初の朝へ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     STORY · BERBER HERITAGE
+     ===================================================== -->
+<section class="story" id="story">
+  <div class="story-grid">
+    <div class="story-visual reveal">
+      <span class="story-stamp-top">EST · MMXXVI</span>
+      <span class="story-stamp">Berber Heritage</span>
+      <div class="story-mandala">
+        <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="currentColor" stroke-width="0.8">
+            <circle cx="200" cy="200" r="190"/>
+            <circle cx="200" cy="200" r="160"/>
+            <circle cx="200" cy="200" r="120"/>
+            <circle cx="200" cy="200" r="80"/>
+            <circle cx="200" cy="200" r="40"/>
+            <polygon points="200,30 350,115 350,285 200,370 50,285 50,115"/>
+            <polygon points="200,30 350,115 350,285 200,370 50,285 50,115" transform="rotate(30 200 200)"/>
+            <line x1="200" y1="10" x2="200" y2="390"/>
+            <line x1="10" y1="200" x2="390" y2="200"/>
+            <line x1="65" y1="65" x2="335" y2="335"/>
+            <line x1="335" y1="65" x2="65" y2="335"/>
+            <circle cx="200" cy="200" r="10" fill="currentColor"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="story-content reveal delay-1">
+      <p class="section-label">Berber Heritage</p>
+      <h2 class="section-title">アトラス山脈から、<br>あなたの夜へ。</h2>
+      <p class="section-lead">
+        北アフリカ、アトラス山脈の麓に暮らすベルベル族。<br>
+        彼らは何千年も前から、植物と祈りで一日を仕立ててきた。<br><br>
+        LUMINIA の処方は、現地の女性たちと共に、<br>
+        現代の科学で再解釈したもの。<br>
+        茶葉、樹皮、花、樹脂、種子──<br>
+        ひとつずつが、土地と季節と物語を持っている。
+      </p>
+      <blockquote class="story-quote">
+        私たちは、ただ茶を売っているのではない。<br>
+        ベルベルの母たちが千年かけて育てた "整え方" を、<br>
+        2026 年の生活に、もう一度、橋渡ししているだけです。
+        <span class="story-quote-cite">— Founder · K.</span>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     THE RITUAL · 8-DAY JOURNEY
+     ===================================================== -->
+<section class="ritual" id="ritual">
+  <div class="ritual-intro reveal">
+    <p class="section-label center">The Ritual</p>
+    <h2 class="section-title center">8日間の<em>旅</em>。<br>そして、もう一度、最初の朝へ。</h2>
+    <p class="section-lead center">毎日違うチャクラを開く。8日完走後、季節と共に色を変える。<br>儀式は、続けることでしか深まらない。</p>
+  </div>
+
+  <div class="ritual-flow reveal">
+    <div class="ritual-step"><p class="ritual-day">Day 1</p><div class="ritual-dot" style="--step-color:#C8364A;"></div><p class="ritual-name">Root</p><p class="ritual-jp">大地</p></div>
+    <div class="ritual-step"><p class="ritual-day">Day 2</p><div class="ritual-dot" style="--step-color:#E07A2B;"></div><p class="ritual-name">Sacral</p><p class="ritual-jp">創造</p></div>
+    <div class="ritual-step"><p class="ritual-day">Day 3</p><div class="ritual-dot" style="--step-color:#D9B833;"></div><p class="ritual-name">Solar</p><p class="ritual-jp">意志</p></div>
+    <div class="ritual-step"><p class="ritual-day">Day 4</p><div class="ritual-dot" style="--step-color:#4A9E5E;"></div><p class="ritual-name">Heart</p><p class="ritual-jp">愛</p></div>
+    <div class="ritual-step"><p class="ritual-day">Day 5</p><div class="ritual-dot" style="--step-color:#6FB2CE;"></div><p class="ritual-name">Throat</p><p class="ritual-jp">声</p></div>
+    <div class="ritual-step"><p class="ritual-day">Day 6</p><div class="ritual-dot" style="--step-color:#3953A0;"></div><p class="ritual-name">Third Eye</p><p class="ritual-jp">直感</p></div>
+    <div class="ritual-step"><p class="ritual-day">Day 7</p><div class="ritual-dot" style="--step-color:#7C3FA8;"></div><p class="ritual-name">Crown</p><p class="ritual-jp">繋がり</p></div>
+    <div class="ritual-step"><p class="ritual-day">Day 8</p><div class="ritual-dot" style="--step-color:#F5F0E1;"></div><p class="ritual-name">Soul</p><p class="ritual-jp">目覚め</p></div>
+  </div>
+
+  <div class="ritual-detail reveal delay-1">
+    <div>
+      <p class="ritual-stat-num">10<span style="font-size:.5em;letter-spacing:.04em;">min</span></p>
+      <p class="ritual-stat-label">Daily Ritual</p>
+      <p class="ritual-stat-text">湯を沸かす、香りを聴く、<br>一杯と向き合う。<br>たった 10 分のリトリート。</p>
+    </div>
+    <div>
+      <p class="ritual-stat-num">8<span style="font-size:.5em;letter-spacing:.04em;">days</span></p>
+      <p class="ritual-stat-label">One Journey</p>
+      <p class="ritual-stat-text">8チャクラ × 8日。<br>1日1つ、自分の中の<br>違う扉を開く。</p>
+    </div>
+    <div>
+      <p class="ritual-stat-num">∞</p>
+      <p class="ritual-stat-label">Infinite Spiral</p>
+      <p class="ritual-stat-text">完走後は、もう一度。<br>同じ茶でも、同じ自分は<br>もういない。</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     FOUNDERS EDITION
+     ===================================================== -->
+<section class="founders" id="founders">
+  <div class="founders-intro reveal">
+    <p class="section-label center">Founders Edition</p>
+    <h2 class="section-title center">最初の<em>100 名</em>のための、<br>始まりの BOX。</h2>
+    <p class="section-lead center">ローンチを共にしてくださる方への、創業者からの贈り物。<br>限定 100 BOX、再生産なし。</p>
+  </div>
+
+  <div class="founders-card reveal">
+    <span class="corner-tr"></span>
+    <span class="corner-bl"></span>
+    <div class="founders-grid">
+      <div>
+        <p class="founders-name">Founders Edition</p>
+        <p class="founders-name-jp">創業者エディション · 限定100BOX</p>
+
+        <p class="founders-price-label">Special Launch Price</p>
+        <p class="founders-price"><span class="yen">¥</span>18,000</p>
+        <p class="founders-price-sub">8チャクラ茶 BOX(8種 × 各4包)・税・送料込</p>
+
+        <div class="founders-meta">
+          <p class="founders-meta-item">Edition<strong>限定100箱</strong></p>
+          <p class="founders-meta-item">Origin<strong>Atlas Mts.</strong></p>
+          <p class="founders-meta-item">Ship<strong>ローンチ48h先行</strong></p>
+        </div>
+      </div>
+      <div>
+        <ul class="founders-list">
+          <li>8チャクラ対応・オーガニックハーブ茶(8種・計32包)</li>
+          <li>創業者直筆のカード(全箱・手書き署名入り)</li>
+          <li>ベルベル布の手織り収納袋(現地女性協同制作)</li>
+          <li>『8チャクラの旅』ガイド冊子(48P・神聖幾何学箔押し)</li>
+          <li>Founders Circle 招待権(密室コミュニティ・月1音声)</li>
+          <li>次回コレクション 先行案内(M+4 リリース予定)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     WAITLIST
+     ===================================================== -->
+<section class="waitlist" id="waitlist">
+  <div class="waitlist-mark">
+    <svg viewBox="0 0 60 60" fill="none">
+      <circle cx="30" cy="30" r="28" stroke="currentColor" stroke-width="0.6"/>
+      <circle cx="30" cy="30" r="20" stroke="currentColor" stroke-width="0.6"/>
+      <polygon points="30,8 50,22 50,38 30,52 10,38 10,22" stroke="currentColor" stroke-width="0.6"/>
+      <circle cx="30" cy="30" r="4" fill="currentColor"/>
+    </svg>
+  </div>
+  <p class="section-label center">Join the Waitlist</p>
+  <h2 class="section-title center">最初の<em>朝</em>に、<br>あなたの席を。</h2>
+  <p class="section-lead center">ローンチ 48 時間前、先行販売のご案内をお届けします。<br>限定100箱の Founders Edition は、ウェイトリストから先に。</p>
+
+  <form class="waitlist-form" id="waitlistForm" novalidate>
+    <div class="waitlist-field">
+      <input type="email" class="waitlist-input" id="emailInput" placeholder="your@email.com" autocomplete="email" required>
+      <button type="submit" class="waitlist-submit">Reserve My Seat</button>
+    </div>
+    <p class="waitlist-note">あなたのメールアドレスは、LUMINIA からの儀式の便りのみに使用します。<br>いつでも 1 タップで解除できます。</p>
+  </form>
+
+  <div class="waitlist-success" id="waitlistSuccess">
+    <svg class="waitlist-success-symbol" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1"/>
+      <path d="M12 20 L18 26 L28 14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p class="waitlist-success-title">Welcome to the Light.</p>
+    <p class="waitlist-success-text">あなたの席は確保されました。<br>最初の便りは、ローンチの48時間前に届きます。</p>
+  </div>
+
+  <div class="waitlist-stats">
+    <div>
+      <p class="waitlist-stat-num" data-count="2847">0</p>
+      <p class="waitlist-stat-label">Already Waiting</p>
+    </div>
+    <div>
+      <p class="waitlist-stat-num">100</p>
+      <p class="waitlist-stat-label">Founders Boxes</p>
+    </div>
+    <div>
+      <p class="waitlist-stat-num">48<span style="font-size:.5em;">h</span></p>
+      <p class="waitlist-stat-label">Pre-Launch Access</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     FAQ
+     ===================================================== -->
+<section class="faq" id="faq">
+  <div class="faq-intro reveal">
+    <p class="section-label center">Frequently Asked</p>
+    <h2 class="section-title center">問いに、<em>静かに</em>答える。</h2>
+  </div>
+
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <div class="faq-q"><span><span class="faq-q-num">01</span>LUMINIA は、いわゆる "効能" のあるお茶ですか?</span><span class="faq-toggle"></span></div>
+      <div class="faq-a"><div class="faq-a-inner">LUMINIA は、薬効や治療を約束する商品ではありません。私たちが設計しているのは、毎日10分の "儀式" — 香りを聴き、所作を結ぶ時間そのものです。オーガニックハーブの心地よい香味と、形と物語のある所有の喜びを通じて、自分自身と向き合う扉をひらきます。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span><span class="faq-q-num">02</span>"スピリチュアル" が苦手でも、楽しめますか?</span><span class="faq-toggle"></span></div>
+      <div class="faq-a"><div class="faq-a-inner">むしろ、表面的なスピリチュアルが苦手な方のために設計しました。LUMINIA は宇宙の波動を語りません。ベルベル文化の研究、神聖幾何学の構造、純粋なオーガニック処方 — その三層が、知性のある大人の感性に届くように設計されています。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span><span class="faq-q-num">03</span>8チャクラとは何ですか? 順番通りに飲む必要は?</span><span class="faq-toggle"></span></div>
+      <div class="faq-a"><div class="faq-a-inner">8チャクラは、Root(大地)から Soul Star(目覚め)まで、心身のテーマを8つに整理した古代の知恵です。LUMINIA は1日1チャクラの8日サイクルを推奨していますが、その日の気分や体調で自由に選んでいただいてかまいません。完走後はまた1から、季節と共にスパイラルが回り続けます。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span><span class="faq-q-num">04</span>カフェインや妊娠中の制限はありますか?</span><span class="faq-toggle"></span></div>
+      <div class="faq-a"><div class="faq-a-inner">8種それぞれにカフェイン量・主要成分を商品ページで明記します。妊娠中・授乳中・服薬中の方は、必ずかかりつけの医師にご相談の上ご使用ください。すべての処方は、第三者機関の品質検査を通過したもののみを採用しています。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span><span class="faq-q-num">05</span>Founders Edition と通常版の違いは何ですか?</span><span class="faq-toggle"></span></div>
+      <div class="faq-a"><div class="faq-a-inner">Founders Edition は限定100箱、再生産しません。創業者の直筆カード、現地女性協同制作のベルベル布袋、神聖幾何学を箔押しした48P ガイド冊子、Founders Circle(密室コミュニティ)への招待権が同梱されます。LUMINIA の "始まり" を共にしてくださる方への、初回のみの贈り物です。</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span><span class="faq-q-num">06</span>ウェイトリストに登録すると、必ず購入する必要は?</span><span class="faq-toggle"></span></div>
+      <div class="faq-a"><div class="faq-a-inner">いいえ。ウェイトリストは "ローンチ48時間前の先行案内を受け取る権利" であり、購入義務は一切ありません。ご検討の上、納得されたタイミングでのみご購入ください。配信解除はいつでも 1 タップで完了します。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     FOOTER
+     ===================================================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand-block">
+      <div class="footer-mark">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="0.8"/>
+          <circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="0.8"/>
+          <polygon points="16,5 26,11 26,21 16,27 6,21 6,11" stroke="currentColor" stroke-width="0.8"/>
+          <circle cx="16" cy="16" r="2.2" fill="currentColor"/>
+        </svg>
+        <span class="footer-brand">LUMINIA</span>
+      </div>
+      <p class="footer-tagline">Premium Ritual Tea<br>Illumine Your Soul.</p>
+      <p class="footer-tagline" style="font-size:11px; letter-spacing:.2em;">— 8 CHAKRAS · 8 RITUALS · 8 STORIES —</p>
+    </div>
+    <div>
+      <p class="footer-h">Explore</p>
+      <ul class="footer-list">
+        <li><a href="#manifesto">Manifesto</a></li>
+        <li><a href="#chakras">8 Chakras</a></li>
+        <li><a href="#story">Heritage</a></li>
+        <li><a href="#ritual">The Ritual</a></li>
+        <li><a href="#founders">Founders Edition</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-h">Connect</p>
+      <ul class="footer-list">
+        <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#" target="_blank" rel="noopener">Pinterest</a></li>
+        <li><a href="#" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="#" target="_blank" rel="noopener">LINE 公式</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-h">Company</p>
+      <ul class="footer-list">
+        <li>株式会社キラ</li>
+        <li>contact@luminia.tea</li>
+        <li>東京都 ─────</li>
+        <li><a href="#">特商法表記</a></li>
+        <li><a href="#">プライバシー</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KIRA Inc. · All Rights Reserved</span>
+    <span>Crafted in Tokyo · Inspired by Atlas</span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================
+   LUMINIA Interactions
+   ===================================================== */
+
+// Nav scroll state
+const nav = document.getElementById('nav');
+let lastY = 0;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y > 40) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+  lastY = y;
+}, { passive: true });
+
+// Reveal on intersect
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+reveals.forEach(el => io.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+
+// Waitlist form (frontend only — replace with backend later)
+const form = document.getElementById('waitlistForm');
+const success = document.getElementById('waitlistSuccess');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('emailInput').value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('emailInput').focus();
+    document.querySelector('.waitlist-field').style.borderColor = 'var(--c-root)';
+    setTimeout(() => { document.querySelector('.waitlist-field').style.borderColor = ''; }, 1500);
+    return;
+  }
+  form.style.display = 'none';
+  success.classList.add('show');
+  // Count up the waiting number
+  const counter = document.querySelector('[data-count]');
+  if (counter) {
+    counter.textContent = (parseInt(counter.dataset.count) + 1).toLocaleString();
+  }
+});
+
+// Count-up stat
+const countTarget = document.querySelector('[data-count]');
+if (countTarget) {
+  const final = parseInt(countTarget.dataset.count);
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        countIO.unobserve(e.target);
+        let cur = 0;
+        const dur = 2000;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          cur = Math.floor(final * eased);
+          countTarget.textContent = cur.toLocaleString();
+          if (p < 1) requestAnimationFrame(tick);
+          else countTarget.textContent = final.toLocaleString();
+        };
+        requestAnimationFrame(tick);
+      }
+    });
+  }, { threshold: 0.5 });
+  countIO.observe(countTarget);
+}
+
+// Subtle parallax on hero mandala
+const mandala = document.querySelector('.mandala-wrap');
+if (mandala && window.matchMedia('(min-width: 900px)').matches) {
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      mandala.style.transform = `translate(-50%, calc(-50% + ${y * 0.15}px))`;
+    }
+  }, { passive: true });
+}
+</script>
+</body>
+</html>
